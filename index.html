@@ -2,169 +2,296 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TripBoard — Plan better journeys</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripBoard</title>
 <style>
-:root{--blue:#2563eb;--sky:#38bdf8;--ink:#172033;--muted:#718096;--bg:#f4f7fb;--line:#e7edf5;--white:#fff;--shadow:0 8px 28px rgba(25,45,80,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
-.sidebar{background:#fff;border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column;gap:28px}
-.brand{display:flex;align-items:center;gap:10px;padding:0 10px;font-size:21px;font-weight:800;letter-spacing:-.7px}.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;color:#fff;font-size:18px}
-.nav-label{font-size:10px;letter-spacing:1.3px;color:#9aa6b6;font-weight:800;padding:0 12px;margin-bottom:9px}
-.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#66748a;text-align:left;padding:12px 13px;border-radius:11px;font-weight:600;display:flex;align-items:center;gap:12px}.nav button:hover{background:#f4f7fc}.nav button.active{background:#edf4ff;color:var(--blue)}.nav .ico{width:19px;text-align:center;font-size:17px}
-.sidebar-bottom{margin-top:auto;background:#f3f7ff;border:1px solid #e3edff;padding:16px;border-radius:15px}.sidebar-bottom strong{font-size:13px}.sidebar-bottom p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 0}
-main{min-width:0;padding:30px 38px 55px;max-width:1500px;width:100%;margin:auto}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.crumb{font-size:13px;color:var(--muted)}.top-actions{display:flex;gap:10px;align-items:center}.avatar{width:37px;height:37px;border-radius:50%;background:#dceafe;color:#2455b8;display:grid;place-items:center;font-weight:800;font-size:13px}
-h1{font-size:27px;letter-spacing:-.8px;margin:0 0 7px}.sub{color:var(--muted);margin:0;font-size:14px}.heading-row{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}
-.btn{border:0;background:var(--blue);color:#fff;padding:11px 16px;border-radius:10px;font-weight:700;box-shadow:0 5px 12px #2563eb2b}.btn:hover{background:#1d4ed8}.btn.secondary{background:#eef4ff;color:var(--blue);box-shadow:none}.btn.ghost{background:#fff;color:#526176;border:1px solid var(--line);box-shadow:none}.btn.small{padding:8px 11px;font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}.stat,.panel,.trip-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:18px 20px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:31px;height:31px;border-radius:10px;background:#eff5ff;color:var(--blue);display:grid;place-items:center}.stat-value{font-size:25px;font-weight:800;letter-spacing:-.8px;margin-top:11px}.stat-note{font-size:11px;color:#91a0b3;margin-top:4px}
-.panel{padding:21px;margin-bottom:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel-head h2{font-size:16px;margin:0;letter-spacing:-.3px}.panel-head span{font-size:12px;color:var(--muted)}
-.featured{display:grid;grid-template-columns:1.2fr .8fr;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);margin-bottom:22px;min-height:220px}.featured-copy{padding:25px;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:10px;color:var(--blue);font-weight:800;letter-spacing:1.2px}.featured h2{font-size:23px;margin:10px 0 7px;letter-spacing:-.6px}.featured p{color:var(--muted);font-size:13px;margin:0 0 17px}.meta{display:flex;gap:16px;flex-wrap:wrap;color:#637187;font-size:12px}.featured-art{background:linear-gradient(135deg,#b8ddff,#e9f5ff);position:relative;display:grid;place-items:center;overflow:hidden;min-height:200px}.featured-art:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#ffffff80;right:-20px;top:-70px}.featured-art:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#60a5fa55;left:-35px;bottom:-100px}.plane-art{font-size:88px;z-index:1;transform:rotate(-12deg);filter:drop-shadow(0 12px 10px #4175a533)}
-.trip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.trip-card{overflow:hidden}.trip-cover{height:105px;background:linear-gradient(130deg,#dbeafe,#93c5fd);display:grid;place-items:center;font-size:39px}.trip-card:nth-child(3n+2) .trip-cover{background:linear-gradient(130deg,#d1fae5,#6ee7b7)}.trip-card:nth-child(3n) .trip-cover{background:linear-gradient(130deg,#fef3c7,#fbbf24)}.trip-body{padding:15px}.trip-body h3{margin:0 0 5px;font-size:14px}.trip-body p{margin:0;color:var(--muted);font-size:11px}.trip-foot{display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:11px;border-top:1px solid var(--line);font-size:11px;color:#65748a}
-.empty{padding:35px;text-align:center;color:var(--muted)}.empty .big{font-size:35px;margin-bottom:10px}.empty strong{display:block;color:var(--ink);margin-bottom:5px}
-.list{display:grid;gap:9px}.list-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px}.list-icon{width:36px;height:36px;border-radius:10px;background:#f0f5ff;display:grid;place-items:center}.list-row strong{font-size:13px}.list-row small{display:block;color:var(--muted);margin-top:3px;font-size:11px}.list-row .right{margin-left:auto;color:var(--muted);font-size:11px}
-.page{display:none}.page.active{display:block}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#536176}.field input,.field textarea,.field select{width:100%;border:1px solid #dce4ef;border-radius:9px;padding:11px 12px;outline:none;background:#fff;color:var(--ink)}.field input:focus,.field textarea:focus,.field select:focus{border-color:#75a5ff;box-shadow:0 0 0 3px #dbeafe}.field textarea{min-height:75px;resize:vertical}.modal{position:fixed;inset:0;background:#14233b77;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.modal-card{background:#fff;width:min(520px,100%);border-radius:18px;padding:24px;box-shadow:0 20px 60px #14233b44}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}.modal-head h2{margin:0;font-size:19px}.close{border:0;background:#f1f4f8;border-radius:8px;width:32px;height:32px;font-size:18px}
-.item-form{display:flex;gap:8px;margin:14px 0}.item-form input{flex:1;min-width:0;border:1px solid #dce4ef;border-radius:9px;padding:10px}.check{accent-color:var(--blue);width:16px;height:16px}.delete{border:0;background:transparent;color:#b0bac8;font-size:17px;margin-left:auto}.delete:hover{color:#dc2626}
-.toast{position:fixed;bottom:22px;right:22px;background:#172033;color:white;padding:12px 17px;border-radius:11px;font-size:13px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:900px){.app{grid-template-columns:205px 1fr}.trip-grid{grid-template-columns:repeat(2,1fr)}main{padding:25px 22px}}
-@media(max-width:650px){.app{display:block}.sidebar{padding:13px 12px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{padding:0 5px}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow-x:auto;gap:4px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav .ico{display:none}main{padding:22px 15px 40px}.topbar{margin-bottom:22px}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:20px}.stat-top{font-size:10px}.featured{grid-template-columns:1fr}.featured-art{min-height:115px;order:-1}.plane-art{font-size:55px}.trip-grid{grid-template-columns:1fr}.heading-row{align-items:flex-start}.heading-row .btn{font-size:12px;padding:10px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5eaf2}
+.logo{font-size:24px;font-weight:bold;color:#2563eb}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;font-weight:bold}
+nav button{background:transparent;color:#526176}
+nav button.active,nav button:hover{background:#eaf1ff;color:#2563eb}
+.primary{background:#2563eb;color:white}
+.primary:hover{background:#1d4ed8}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+h1{margin-bottom:8px}
+.muted{color:#718096}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.card,.panel{background:white;border:1px solid #e5eaf2;border-radius:15px;padding:20px}
+.stat-number{font-size:28px;font-weight:bold;margin-top:10px}
+.section{display:none}
+.section.active{display:block}
+.trip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.trip-card{background:white;border:1px solid #e5eaf2;border-radius:14px;overflow:hidden}
+.trip-cover{background:linear-gradient(120deg,#bfdbfe,#60a5fa);padding:28px;text-align:center;font-size:38px}
+.trip-info{padding:17px}
+.trip-info h3{margin:0 0 8px}
+.modal{display:none;position:fixed;inset:0;background:#14233b99;align-items:center;justify-content:center;padding:15px;z-index:10}
+.modal.open{display:flex}
+.modal-content{background:white;padding:25px;border-radius:16px;width:min(500px,100%)}
+.modal-header{display:flex;justify-content:space-between;align-items:center}
+.modal-header button{background:#edf1f7}
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #d5deeb;border-radius:8px;font:inherit}
+textarea{min-height:75px}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.trip-list{display:grid;gap:12px}
+.empty{text-align:center;padding:35px;color:#718096}
+.delete{background:#fff0f0;color:#c33;margin-top:12px}
+#message{margin-top:15px;color:#2563eb}
+@media(max-width:650px){
+ header{align-items:flex-start;gap:15px;flex-direction:column}
+ .stats{grid-template-columns:1fr}
+ main{margin-top:22px}
+}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="brand-mark">✈</div>TripBoard</div>
-  <div><div class="nav-label">WORKSPACE</div><nav class="nav" id="nav">
-    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
-    <button data-page="trips"><span class="ico">▣</span>My Trips</button>
-    <button data-page="itinerary"><span class="ico">☷</span>Itinerary</button>
-    <button data-page="packing"><span class="ico">▤</span>Packing List</button>
-    <button data-page="reservations"><span class="ico">▧</span>Reservations</button>
-    <button data-page="places"><span class="ico">⌖</span>Places</button>
-  </nav></div>
-  <div class="sidebar-bottom"><strong>Make room for adventure.</strong><p>Your trips, plans, and travel details — all in one place.</p></div>
-</aside>
+
+<header>
+  <div class="logo">✈ TripBoard</div>
+  <nav>
+    <button class="active" data-section="dashboard">Dashboard</button>
+    <button data-section="trips">My Trips</button>
+  </nav>
+</header>
+
 <main>
-  <div class="topbar"><div class="crumb">Workspace <span style="color:#c0cad7">/</span> <b id="crumb">Dashboard</b></div><div class="top-actions"><span style="font-size:12px;color:#718096">Your personal trip planner</span><div class="avatar">TB</div></div></div>
+  <section id="dashboard" class="section active">
+    <h1>Good to see you, Traveler!</h1>
+    <p class="muted">Your next adventure starts with a plan.</p>
 
-  <section class="page active" id="page-dashboard">
-    <div class="heading-row"><div><h1>Good to see you, Traveler!</h1><p class="sub">Your next adventure starts with a plan.</p></div><button class="btn" onclick="openTripModal()">＋ Create a trip</button></div>
+    <button class="primary" id="createButton">＋ Create a trip</button>
+
     <div class="stats">
-      <div class="stat"><div class="stat-top">TOTAL TRIPS <span class="stat-icon">✈</span></div><div class="stat-value" id="statTrips">0</div><div class="stat-note">Trips you've planned</div></div>
-      <div class="stat"><div class="stat-top">UPCOMING <span class="stat-icon">◷</span></div><div class="stat-value" id="statUpcoming">0</div><div class="stat-note">Future adventures</div></div>
-      <div class="stat"><div class="stat-top">SAVED PLACES <span class="stat-icon">⌖</span></div><div class="stat-value" id="statPlaces">0</div><div class="stat-note">On your travel wishlist</div></div>
+      <div class="card">
+        <div class="muted">TOTAL TRIPS</div>
+        <div class="stat-number" id="totalTrips">0</div>
+      </div>
+      <div class="card">
+        <div class="muted">UPCOMING TRIPS</div>
+        <div class="stat-number" id="upcomingTrips">0</div>
+      </div>
+      <div class="card">
+        <div class="muted">DESTINATIONS</div>
+        <div class="stat-number" id="destinations">0</div>
+      </div>
     </div>
-    <div id="featuredWrap"></div>
-    <div class="panel"><div class="panel-head"><h2>Your trips</h2><button class="btn secondary small" onclick="showPage('trips')">View all →</button></div><div id="dashboardTrips" class="trip-grid"></div></div>
-    <div class="panel"><div class="panel-head"><h2>Quick start</h2><span>Keep your planning moving</span></div><div class="list">
-      <div class="list-row"><div class="list-icon">✈</div><div><strong>Create your first trip</strong><small>Give your next adventure a name and dates.</small></div><button class="btn secondary small right" onclick="openTripModal()">Create</button></div>
-      <div class="list-row"><div class="list-icon">⌖</div><div><strong>Save a place to visit</strong><small>Keep destinations and attractions in one list.</small></div><button class="btn secondary small right" onclick="showPage('places')">Add place</button></div>
-    </div></div>
+
+    <div class="panel">
+      <h2>Your trips</h2>
+      <div id="dashboardTrips" class="trip-grid"></div>
+    </div>
   </section>
 
-  <section class="page" id="page-trips">
-    <div class="heading-row"><div><h1>My Trips</h1><p class="sub">Every adventure, neatly organized.</p></div><button class="btn" onclick="openTripModal()">＋ Create a trip</button></div>
-    <div id="allTrips" class="trip-grid"></div>
+  <section id="trips" class="section">
+    <h1>My Trips</h1>
+    <p class="muted">All your adventures in one place.</p>
+    <button class="primary" id="createButton2">＋ Create a trip</button>
+    <div id="allTrips" class="trip-list" style="margin-top:20px"></div>
   </section>
 
-  <section class="page" id="page-itinerary">
-    <div class="heading-row"><div><h1>Itinerary</h1><p class="sub">Build a day-by-day plan for your trip.</p></div></div>
-    <div class="panel"><div class="field"><label>Choose a trip</label><select id="itineraryTrip" onchange="renderItinerary()"></select></div><div id="itineraryContent"></div></div>
-  </section>
-
-  <section class="page" id="page-packing">
-    <div class="heading-row"><div><h1>Packing List</h1><p class="sub">Make sure nothing important gets left behind.</p></div></div>
-    <div class="panel"><div class="field"><label>Choose a trip</label><select id="packingTrip" onchange="renderPacking()"></select></div><div id="packingContent"></div></div>
-  </section>
-
-  <section class="page" id="page-reservations">
-    <div class="heading-row"><div><h1>Reservations</h1><p class="sub">Keep your booking details together.</p></div><button class="btn" onclick="openReservationModal()">＋ Add reservation</button></div>
-    <div class="panel"><div class="panel-head"><h2>All reservations</h2><span>Saved on this device</span></div><div id="reservationList"></div></div>
-  </section>
-
-  <section class="page" id="page-places">
-    <div class="heading-row"><div><h1>Places to visit</h1><p class="sub">Collect destinations, sights, and places worth exploring.</p></div><button class="btn" onclick="openPlaceModal()">＋ Save a place</button></div>
-    <div class="panel"><div class="panel-head"><h2>Your saved places</h2><span id="placeCount">0 places</span></div><div id="placeList" class="list"></div></div>
-  </section>
+  <p id="message"></p>
 </main>
+
+<div class="modal" id="tripModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Create a trip</h2>
+      <button id="closeButton">✕</button>
+    </div>
+
+    <form id="tripForm">
+      <label for="tripName">Trip name *</label>
+      <input id="tripName" required placeholder="Summer vacation">
+
+      <label for="destination">Destination *</label>
+      <input id="destination" required placeholder="Athens, Greece">
+
+      <label for="travelers">Number of travelers</label>
+      <input id="travelers" type="number" min="1" value="1">
+
+      <label for="startDate">Start date</label>
+      <input id="startDate" type="date">
+
+      <label for="endDate">End date</label>
+      <input id="endDate" type="date">
+
+      <label for="notes">Trip notes</label>
+      <textarea id="notes" placeholder="Things to remember..."></textarea>
+
+      <div class="form-actions">
+        <button type="button" id="cancelButton">Cancel</button>
+        <button type="submit" class="primary">Create trip</button>
+      </div>
+    </form>
+  </div>
 </div>
 
-<div class="modal" id="tripModal"><div class="modal-card"><div class="modal-head"><h2>Create a trip</h2><button class="close" onclick="closeModal('tripModal')">×</button></div>
-<form id="tripForm" class="form-grid">
-  <div class="field full"><label>Trip name *</label><input name="name" placeholder="e.g. Summer in Greece" required></div>
-  <div class="field"><label>Destination *</label><input name="destination" placeholder="e.g. Athens, Greece" required></div>
-  <div class="field"><label>Travelers</label><input name="travelers" type="number" min="1" value="1"></div>
-  <div class="field"><label>Start date</label><input name="start" type="date"></div>
-  <div class="field"><label>End date</label><input name="end" type="date"></div>
-  <div class="field full"><label>Trip notes</label><textarea name="notes" placeholder="Anything you want to remember..."></textarea></div>
-  <div class="field full"><button class="btn" type="submit">Create trip</button></div>
-</form></div></div>
-
-<div class="modal" id="reservationModal"><div class="modal-card"><div class="modal-head"><h2>Add a reservation</h2><button class="close" onclick="closeModal('reservationModal')">×</button></div>
-<form id="reservationForm" class="form-grid">
-  <div class="field"><label>Type</label><select name="type"><option>Flight</option><option>Hotel</option><option>Restaurant</option><option>Car rental</option><option>Activity</option><option>Other</option></select></div>
-  <div class="field"><label>Trip</label><select name="trip" id="reservationTrip"></select></div>
-  <div class="field full"><label>Name / provider *</label><input name="name" placeholder="e.g. Hotel name or airline" required></div>
-  <div class="field"><label>Date</label><input name="date" type="date"></div>
-  <div class="field"><label>Confirmation number</label><input name="confirmation" placeholder="Optional"></div>
-  <div class="field full"><label>Notes</label><textarea name="notes" placeholder="Address, check-in details, etc."></textarea></div>
-  <div class="field full"><button class="btn" type="submit">Save reservation</button></div>
-</form></div></div>
-
-<div class="modal" id="placeModal"><div class="modal-card"><div class="modal-head"><h2>Save a place</h2><button class="close" onclick="closeModal('placeModal')">×</button></div>
-<form id="placeForm" class="form-grid">
-  <div class="field full"><label>Place name *</label><input name="name" placeholder="e.g. Acropolis of Athens" required></div>
-  <div class="field"><label>Location</label><input name="location" placeholder="City or region"></div>
-  <div class="field"><label>Category</label><select name="category"><option>Attraction</option><option>Restaurant</option><option>Hotel</option><option>Nature</option><option>Shopping</option><option>Other</option></select></div>
-  <div class="field full"><label>Notes</label><textarea name="notes" placeholder="Why do you want to visit?"></textarea></div>
-  <div class="field full"><button class="btn" type="submit">Save place</button></div>
-</form></div></div>
-<div class="toast" id="toast"></div>
-
 <script>
-const KEY='tripboard_v1';
-let data=JSON.parse(localStorage.getItem(KEY)||'null')||{trips:[],reservations:[],places:[]};
-const $=id=>document.getElementById(id);
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));renderAll()};
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dateFmt=s=>s?new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'Date not set';
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
-function showPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('crumb').textContent=({dashboard:'Dashboard',trips:'My Trips',itinerary:'Itinerary',packing:'Packing List',reservations:'Reservations',places:'Places'})[page];renderAll()}
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
-function openModal(id){$(id).classList.add('open')}function closeModal(id){$(id).classList.remove('open')}
-function openTripModal(){$('tripForm').reset();openModal('tripModal')}
-function openReservationModal(){populateTripSelects();$('reservationForm').reset();openModal('reservationModal')}
-function openPlaceModal(){$('placeForm').reset();openModal('placeModal')}
-function tripCard(t){return `<article class="trip-card"><div class="trip-cover">✈</div><div class="trip-body"><h3>${esc(t.name)}</h3><p>⌖ ${esc(t.destination)}</p><div class="trip-foot"><span>${dateFmt(t.start)}</span><button class="delete" title="Delete trip" onclick="deleteTrip('${t.id}')">×</button></div></div></article>`}
-function renderDashboard(){
- $('statTrips').textContent=data.trips.length;$('statPlaces').textContent=data.places.length;
- const today=new Date().toISOString().slice(0,10);const upcoming=data.trips.filter(t=>!t.start||t.start>=today);$('statUpcoming').textContent=upcoming.length;
- const next=[...upcoming].sort((a,b)=>(a.start||'9999').localeCompare(b.start||'9999'))[0];
- $('featuredWrap').innerHTML=next?`<div class="featured"><div class="featured-copy"><div class="eyebrow">UP NEXT</div><h2>${esc(next.name)}</h2><p>${esc(next.destination)}</p><div class="meta"><span>▣ ${dateFmt(next.start)}</span><span>♙ ${esc(next.travelers)} traveler(s)</span></div></div><div class="featured-art"><div class="plane-art">✈</div></div></div>`:`<div class="featured"><div class="featured-copy"><div class="eyebrow">YOUR NEXT ADVENTURE</div><h2>Where will you go next?</h2><p>Create a trip to start organizing your next getaway.</p><div><button class="btn" onclick="openTripModal()">＋ Create your first trip</button></div></div><div class="featured-art"><div class="plane-art">✈</div></div></div>`;
- $('dashboardTrips').innerHTML=data.trips.length?data.trips.slice(0,3).map(tripCard).join(''):`<div class="empty" style="grid-column:1/-1"><div class="big">🧳</div><strong>No trips yet</strong>Your trips will appear here once you create one.</div>`;
+const KEY = "tripboard_trips";
+
+let trips = [];
+
+const $ = id => document.getElementById(id);
+
+function loadTrips() {
+  try {
+    trips = JSON.parse(localStorage.getItem(KEY)) || [];
+    if (!Array.isArray(trips)) trips = [];
+  } catch (error) {
+    trips = [];
+  }
 }
-function renderTrips(){$('allTrips').innerHTML=data.trips.length?data.trips.map(tripCard).join(''):`<div class="panel empty" style="grid-column:1/-1"><div class="big">🌍</div><strong>Your travel plans start here</strong>Create a trip to keep all your details together.<br><br><button class="btn" onclick="openTripModal()">Create a trip</button></div>`}
-function deleteTrip(id){if(!confirm('Delete this trip? Related itinerary and packing items will also be removed.'))return;data.trips=data.trips.filter(t=>t.id!==id);data.reservations=data.reservations.filter(r=>r.trip!==id);save();toast('Trip deleted')}
-function populateTripSelects(){['itineraryTrip','packingTrip','reservationTrip'].forEach(id=>{const el=$(id),old=el.value;el.innerHTML=data.trips.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')||'<option value="">Create a trip first</option>';if(data.trips.some(t=>t.id===old))el.value=old})}
-function renderItinerary(){const id=$('itineraryTrip').value,t=data.trips.find(x=>x.id===id);if(!t){$('itineraryContent').innerHTML='<div class="empty">Create a trip first to add itinerary activities.</div>';return}t.days=t.days||[];$('itineraryContent').innerHTML=`<div class="item-form"><input id="activityInput" placeholder="Add an activity or plan..."><input id="activityDate" type="date" style="max-width:155px"><button class="btn small" onclick="addActivity()">Add</button></div><div class="list">${t.days.length?t.days.map((a,i)=>`<div class="list-row"><div class="list-icon">☷</div><div><strong>${esc(a.title)}</strong><small>${dateFmt(a.date)}</small></div><button class="delete" onclick="removeActivity(${i})">×</button></div>`).join(''):'<div class="empty">No activities yet. Add your first plan above.</div>'}</div>`}
-function addActivity(){const t=data.trips.find(x=>x.id===$('itineraryTrip').value),title=$('activityInput').value.trim();if(!t||!title)return;t.days=t.days||[];t.days.push({title,date:$('activityDate').value});save();toast('Activity added')}
-function removeActivity(i){const t=data.trips.find(x=>x.id===$('itineraryTrip').value);t.days.splice(i,1);save()}
-function renderPacking(){const t=data.trips.find(x=>x.id===$('packingTrip').value);if(!t){$('packingContent').innerHTML='<div class="empty">Create a trip first to make a packing list.</div>';return}t.packing=t.packing||[];$('packingContent').innerHTML=`<div class="item-form"><input id="packingInput" placeholder="Add an item to pack..."><button class="btn small" onclick="addPacking()">Add item</button></div><div class="list">${t.packing.length?t.packing.map((p,i)=>`<div class="list-row"><input class="check" type="checkbox" ${p.done?'checked':''} onchange="togglePacking(${i},this.checked)"><div style="flex:1"><strong style="${p.done?'text-decoration:line-through;color:#9aa6b6':''}">${esc(p.name)}</strong></div><button class="delete" onclick="removePacking(${i})">×</button></div>`).join(''):'<div class="empty">Your packing list is empty. Add your first item above.</div>'}</div>`}
-function addPacking(){const t=data.trips.find(x=>x.id===$('packingTrip').value),name=$('packingInput').value.trim();if(!t||!name)return;t.packing=t.packing||[];t.packing.push({name,done:false});save()}
-function togglePacking(i,v){const t=data.trips.find(x=>x.id===$('packingTrip').value);t.packing[i].done=v;save()}
-function removePacking(i){const t=data.trips.find(x=>x.id===$('packingTrip').value);t.packing.splice(i,1);save()}
-function renderReservations(){$('reservationList').innerHTML=data.reservations.length?`<div class="list">${data.reservations.map((r,i)=>`<div class="list-row"><div class="list-icon">${({Flight:'✈',Hotel:'⌂',Restaurant:'♨','Car rental':'▣',Activity:'☆',Other:'▤'})[r.type]||'▤'}</div><div><strong>${esc(r.name)}</strong><small>${esc(r.type)} · ${dateFmt(r.date)} · ${esc(data.trips.find(t=>t.id===r.trip)?.name||'No trip assigned')}</small>${r.confirmation?`<small>Confirmation: ${esc(r.confirmation)}</small>`:''}</div><button class="delete" onclick="deleteReservation(${i})">×</button></div>`).join('')}</div>`:'<div class="empty"><div class="big">▧</div><strong>No reservations saved</strong>Add flight, hotel, and activity details here.</div>'}
-function deleteReservation(i){data.reservations.splice(i,1);save()}
-function renderPlaces(){$('placeCount').textContent=data.places.length+' places';$('placeList').innerHTML=data.places.length?data.places.map((p,i)=>`<div class="list-row"><div class="list-icon">⌖</div><div><strong>${esc(p.name)}</strong><small>${esc(p.category)} · ${esc(p.location||'Location not specified')}</small>${p.notes?`<small>${esc(p.notes)}</small>`:''}</div><button class="delete" onclick="deletePlace(${i})">×</button></div>`).join(''):'<div class="empty"><div class="big">📍</div><strong>No saved places yet</strong>Save destinations and attractions you'd like to visit.</div>'}
-function deletePlace(i){data.places.splice(i,1);save()}
-function renderAll(){renderDashboard();renderTrips();populateTripSelects();renderItinerary();renderPacking();renderReservations();renderPlaces()}
-$('tripForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);data.trips.push({id:crypto.randomUUID(),name:f.get('name'),destination:f.get('destination'),travelers:f.get('travelers')||1,start:f.get('start'),end:f.get('end'),notes:f.get('notes'),days:[],packing:[]});save();closeModal('tripModal');toast('Your trip has been created!');showPage('trips')});
-$('reservationForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);data.reservations.push(Object.fromEntries(f));save();closeModal('reservationModal');toast('Reservation saved')});
-$('placeForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);data.places.push(Object.fromEntries(f));save();closeModal('placeModal');toast('Place saved');showPage('places')});
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
-renderAll();
+
+function saveTrips() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(trips));
+    return true;
+  } catch (error) {
+    showMessage("Browser storage is unavailable. Your trip may not be saved.");
+    return false;
+  }
+}
+
+function showMessage(text) {
+  $("message").textContent = text;
+}
+
+function openModal() {
+  $("tripForm").reset();
+  $("tripModal").classList.add("open");
+}
+
+function closeModal() {
+  $("tripModal").classList.remove("open");
+}
+
+function showSection(name) {
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  $(name).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.section === name
+    );
+  });
+
+  renderTrips();
+}
+
+function renderTrips() {
+  $("totalTrips").textContent = trips.length;
+  $("destinations").textContent =
+    new Set(trips.map(t => t.destination.toLowerCase())).size;
+
+  const today = new Date().toISOString().slice(0, 10);
+
+  $("upcomingTrips").textContent =
+    trips.filter(t => !t.startDate || t.startDate >= today).length;
+
+  const cards = trips.map((trip, index) => `
+    <article class="trip-card">
+      <div class="trip-cover">✈</div>
+      <div class="trip-info">
+        <h3>${escapeHTML(trip.name)}</h3>
+        <p class="muted">📍 ${escapeHTML(trip.destination)}</p>
+        <p class="muted">Travelers: ${trip.travelers}</p>
+        <p class="muted">${trip.startDate || "Dates not set"}</p>
+        <button class="delete" data-delete="${index}">Delete trip</button>
+      </div>
+    </article>
+  `).join("");
+
+  $("dashboardTrips").innerHTML = cards ||
+    '<div class="empty">No trips yet. Create your first adventure!</div>';
+
+  $("allTrips").innerHTML = cards ||
+    '<div class="empty">Your trips will appear here.</div>';
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+// Open the create-trip window
+$("createButton").addEventListener("click", openModal);
+$("createButton2").addEventListener("click", openModal);
+
+// Close the window
+$("closeButton").addEventListener("click", closeModal);
+$("cancelButton").addEventListener("click", closeModal);
+
+// Navigation
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    showSection(button.dataset.section);
+  });
+});
+
+// Create and save a trip
+$("tripForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const trip = {
+    id: Date.now().toString(),
+    name: $("tripName").value.trim(),
+    destination: $("destination").value.trim(),
+    travelers: $("travelers").value || 1,
+    startDate: $("startDate").value,
+    endDate: $("endDate").value,
+    notes: $("notes").value
+  };
+
+  if (!trip.name || !trip.destination) {
+    showMessage("Please enter a trip name and destination.");
+    return;
+  }
+
+  trips.push(trip);
+  saveTrips();
+  renderTrips();
+  closeModal();
+  showSection("trips");
+  showMessage("Your trip was created successfully!");
+});
+
+// Delete trips
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("[data-delete]");
+  if (!button) return;
+
+  const index = Number(button.dataset.delete);
+
+  if (confirm("Are you sure you want to delete this trip?")) {
+    trips.splice(index, 1);
+    saveTrips();
+    renderTrips();
+    showMessage("Trip deleted.");
+  }
+});
+
+// Close modal by clicking outside it
+$("tripModal").addEventListener("click", function(event) {
+  if (event.target === this) closeModal();
+});
+
+// Start the app
+loadTrips();
+renderTrips();
 </script>
+
 </body>
 </html>
